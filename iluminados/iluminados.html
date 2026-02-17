@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitor - Scriptorium</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../styles/reader.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="../../Text Editor/editor.html" class="nav-logo">Logme</a>
+            </div>
+            <div class="nav-center">
+                <a href="../../index.html" class="nav-link">Início</a>
+                <a href="../../index.html#sobre" class="nav-link">Sobre</a>
+                <a href="../../repositorio.html" class="nav-link">Arquivos</a>
+            </div>
+        </nav>
+
+        <!-- Reader Container -->
+        <div class="reader-container">
+            <!-- Sidebar -->
+            <aside class="reader-sidebar">
+                
+                <div class="sidebar-header">
+                    <h3>Histórias</h3>
+                    <button class="sidebar-close" id="sidebarClose">✕</button>
+                </div>
+                <div class="stories-list" id="storiesList">
+                    <!-- Preenchido dinamicamente -->
+                </div>
+                
+            </aside>
+
+            <!-- Main Reader -->
+            <main class="reader-main">
+                <!-- Header -->
+                <div class="reader-header">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <div class="reader-info">
+                        <h1 id="storyTitle">Carregando...</h1>
+                        <div class="reader-meta">
+                            <span id="storyCategory" class="meta-category">Categoria</span>
+                            <span id="storyAuthor" class="meta-author">Autor</span>
+                            <span id="storyDate" class="meta-date">Data</span>
+                            <span id="storyReadTime" class="meta-readtime">Tempo de leitura</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Music Player -->
+
+                <!-- Content -->
+                <article class="reader-content" id="storyContent">
+                    <p style="text-align: center; color: var(--secondary-color);">Carregando história...</p>
+                </article>
+
+                <!-- Navigation -->
+                <div class="reader-navigation">
+                    <button class="nav-button prev" id="prevStory">← Anterior</button>
+                    <button class="nav-button next" id="nextStory">Próxima →</button>
+                </div>
+            </main>
+
+            <!-- Editor Panel (Hidden by default) -->
+            <div class="editor-panel" id="editorPanel">
+                <div class="editor-header">
+                    <h3>Editor de Conteúdo</h3>
+                    <button class="editor-close" id="editorClose">✕</button>
+                </div>
+                <div class="editor-content">
+                    <div class="form-group">
+                        <label for="editTitle">Título:</label>
+                        <input type="text" id="editTitle" placeholder="Título da história">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAuthor">Autor:</label>
+                        <input type="text" id="editAuthor" placeholder="Nome do autor">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">Categoria:</label>
+                        <select id="editCategory">
+                            <option value="historia">História Fictícia</option>
+                            <option value="cientifico">Artigo Científico</option>
+                            <option value="pessoal">Publicación Pessoal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editContent">Conteúdo (Markdown):</label>
+                        <textarea id="editContent" placeholder="Escreva seu conteúdo aqui em Markdown..." rows="15"></textarea>
+                        <small>Suporta Markdown: # Título, ## Subtítulo, **negrito**, *itálico*, etc.</small>
+                    </div>
+                    <div class="editor-buttons">
+                        <button class="btn-save" id="btnSave">Salvar</button>
+                        <button class="btn-cancel" id="btnCancel">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../../script.js"></script>
+    <script src="../../scripts/reader.js"></script>
+</body>
+</html>
