@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquivos e Escritos - Scriptorium</title>
+    <link rel="stylesheet" href="./styles/repositore.css">
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="../../Text Editor/editor.html"><img src="./imgs/logo.png" alt="" class="logo"></a>
+            </div>
+            <div class="nav-center">
+                <a href="./index.html" class="nav-link">Início</a>
+                <a href="./index.html#sobre" class="nav-link">Sobre</a>
+                <a href="#" class="nav-link">Contato</a>
+            </div>
+        </nav>
+
+        <!-- Archive Header -->
+        <section class="archive-header">
+            <h1 class="archive-title">Arquivos e Escritos</h1>
+            <p class="subtitle">Confira o repositório e conteudos escritos!</p>
+        </section>
+
+        <!-- Search and Filter Section -->
+        <section class="archive-controls">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Buscar..." id="searchInput">
+                <svg class="search-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <line x1="14" y1="14" x2="20" y2="20" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div class="filter-controls">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">Categoria</option>
+                    <option value="historia">História Fictícia</option>
+                    <option value="cientifico">Artigo Científico</option>
+                    <option value="pessoal">Publicación Pessoal</option>
+                </select>
+
+                <select class="filter-select" id="sortFilter">
+                    <option value="">Ordenar por</option>
+                    <option value="recent">Mais Recente</option>
+                    <option value="oldest">Mais Antigo</option>
+                    <option value="title">Título (A-Z)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Archive Grid -->
+        <section class="archive-grid" id="archiveGrid">
+            <!-- Item 1 -->
+            <article class="archive-item" data-category="historia" >
+                <style>.archive-item {background-image: url(./pages/Iluminados/Cloroplastos.png); background-size: cover; }</style>
+                <h3 class="archive-item-title">Iluminados</h3>
+                <p class="archive-item-category">História Fictícia</p>
+                <p class="archive-item-description"></p>
+                <button class="archive-item-button">Leia</button>
+            </article>
+
+        
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="./scripts/archive.js"></script>
+
+    <script>
+    document.querySelectorAll(".archive-item-button").forEach(botao => {
+        botao.addEventListener("click", () => {
+
+            const article = botao.closest(".archive-item");
+            const titulo = article.querySelector(".archive-item-title").textContent;
+
+            // transforma título em slug (url amigável)
+            const slug = titulo
+            .toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // remove acentos
+            .replace(/\s+/g, "-"); // espaços → hífen
+
+            window.location.href = `./pages/${slug}/${slug}.html`;
+        });
+    });
+</script>
+    
+</body>
+</html>

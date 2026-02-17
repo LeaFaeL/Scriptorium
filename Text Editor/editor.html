@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Histórias - Scriptorium</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../styles/reader.css">
+    <style>
+        .converter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .converter-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .converter-title {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: var(--primary-color);
+        }
+
+        .converter-subtitle {
+            font-size: 14px;
+            color: var(--secondary-color);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .converter-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .converter-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            color: var(--secondary-color);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--primary-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(74, 155, 142, 0.2);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 200px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+        }
+
+        .preview-section {
+            background: rgba(20, 20, 20, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .preview-content {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--secondary-color);
+        }
+
+        .preview-content h1,
+        .preview-content h2,
+        .preview-content h3 {
+            color: var(--primary-color);
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .preview-content h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .preview-content h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .preview-content h3 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .preview-content strong {
+            color: var(--accent-color);
+        }
+
+        .preview-content em {
+            color: var(--accent-light);
+        }
+
+        .preview-content a {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--background-color);
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-light);
+            border-color: var(--accent-light);
+            box-shadow: 0 0 20px rgba(74, 155, 142, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(74, 155, 142, 0.1);
+            box-shadow: 0 0 15px rgba(74, 155, 142, 0.2);
+        }
+
+        .json-output {
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            max-height: 400px;
+            overflow-y: auto;
+            word-break: break-all;
+        }
+
+        .json-output code {
+            color: var(--accent-color);
+        }
+
+        .info-box {
+            background-color: rgba(74, 155, 142, 0.1);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .info-box strong {
+            color: var(--accent-color);
+        }
+
+        .copy-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 8px 15px;
+            font-size: 11px;
+            background-color: var(--accent-color);
+            color: var(--background-color);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-button:hover {
+            background-color: var(--accent-light);
+        }
+
+        .json-container {
+            position: relative;
+        }
+
+        .success-message {
+            color: var(--accent-color);
+            font-size: 12px;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .success-message.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .converter-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .converter-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .converter-container {
+                padding: 20px 15px;
+            }
+
+            .converter-title {
+                font-size: 28px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="../index.html" class="nav-logo">Logme</a>
+            </div>
+            <div class="nav-center">
+                <a href="../index.html" class="nav-link">Início</a>
+                <a href="../index.html#sobre" class="nav-link">Sobre</a>
+                <a href="#" class="nav-link">Contato</a>
+            </div>
+        </nav>
+
+        <!-- Converter Header -->
+        <section class="converter-header">
+            <h1 class="converter-title">Conversor de Histórias</h1>
+            <p class="converter-subtitle">Transforme sua criatividade em formato JSON</p>
+        </section>
+
+        <!-- Main Converter -->
+        <section class="converter-container">
+            <div class="info-box">
+                <strong>ℹ️ Como usar:</strong> Preencha os campos à esquerda com as informações da sua história. O JSON será gerado automaticamente à direita. Use <strong>Markdown</strong> no conteúdo para formatação (títulos, negrito, itálico, etc).
+            </div>
+
+            <div class="converter-layout">
+                <!-- Input Section -->
+                <div class="converter-section">
+                    <h2 class="section-title">Informações da História</h2>
+
+
+                    <div class="form-group">
+                        <label class="form-label">Conteúdo (Markdown)</label>
+                        <textarea class="form-textarea" id="content" placeholder="# Título&#10;&#10;Escreva seu conteúdo aqui usando Markdown...&#10;&#10;## Subtítulo&#10;&#10;**Negrito** e *itálico* funcionam normalmente."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="clearForm()">Limpar</button>
+                        <button class="btn btn-primary" onclick="generateJSON()">Gerar JSON</button>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="converter-section">
+                    <h2 class="section-title">Preview & JSON</h2>
+
+                    <div>
+                        <h3 style="font-size: 12px; color: var(--secondary-color); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;">Preview do Conteúdo</h3>
+                        <div class="preview-section" id="previewContent">
+                            <p style="color: var(--secondary-color); text-align: center;">O preview aparecerá aqui...</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 style="font-size: 12px; color: var(--secondary-color); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;">JSON Gerado</h3>
+                        <div class="json-container">
+                            <div class="json-output" id="jsonOutput">
+                                <p style="color: var(--secondary-color); text-align: center;">O JSON aparecerá aqui...</p>
+                            </div>
+                            <button class="copy-button" onclick="copyToClipboard()">Copiar</button>
+                        </div>
+                        <p class="success-message" id="successMessage">✓ Copiado para a área de transferência!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../Text Editor/converter.js"></script>
+</body>
+</html>
